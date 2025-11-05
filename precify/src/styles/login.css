@@ -1,0 +1,138 @@
+/* Contenedor principal de la página de login */
+.login-page-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: var(--light-blue);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 2rem;
+    transition: var(--transition);
+}
+
+/* Tarjeta de login */
+.login-card {
+    background-color: var(--white);
+    padding: 3rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+    border: 1px solid var(--medium-gray);
+}
+
+/* Título de login */
+.login-heading {
+    margin: 0 0 2rem 0;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+/* Grupo de campos */
+.form-group {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Etiquetas de campos */
+.form-group label {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--dark-blue);
+}
+
+/* Campos de entrada */
+.form-group input {
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--medium-gray);
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+/* Mensajes de error */
+.login-error-message {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--primary-red);
+}
+
+.login-error-container {
+    background-color: var(--light-red);
+    border: 1px solid var(--secondary-red);
+    color: var(--primary-red);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+/* Contenedor del botón */
+.button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+/* Botón de login */
+.login-button {
+    background-color: #3498db;
+    color: var(--white);
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.login-button:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Texto de registro */
+.signup-text {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.95rem;
+    color: var(--dark-gray);
+}
+
+/* Enlace de registro */
+.signup-text a {
+    color: var(--primary-blue);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.signup-text a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 2rem;
+    }
+
+    .login-heading {
+        font-size: 1.6rem;
+    }
+
+    .login-button {
+        font-size: 1rem;
+    }
+}

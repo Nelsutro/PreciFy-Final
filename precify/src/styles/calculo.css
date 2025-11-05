@@ -1,0 +1,272 @@
+.calculo-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 90vh;
+    background-color: var(--light-blue);
+}
+
+.input-section {
+    background-color: var(--light-blue);
+    padding: 2.5rem;
+    border-right: 1px solid var(--medium-gray);
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    color: var(--primary-blue);
+}
+
+.header h2 {
+    font-weight: 600;
+    font-size: 1.8rem;
+}
+
+.consulta-form {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-weight: 600;
+    color: var(--dark-blue);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.input-group textarea {
+    flex-grow: 1;
+    padding: 1.2rem;
+    border: 1px solid var(--medium-gray);
+    border-radius: 8px;
+    font-size: 1rem;
+    resize: none;
+    background-color: var(--light-gray);
+    transition: var(--transition);
+}
+
+.input-group textarea:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+    background-color: var(--white);
+}
+
+.input-group textarea::placeholder {
+    color: var(--dark-gray);
+}
+
+button[type="button"] {
+    padding: 1rem 1.5rem;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+button[type="button"]:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.boton-consulta {
+    padding: 1rem 1.5rem;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.boton-consulta:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.boton-consulta:disabled {
+    background-color: #7fb4de;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.results-section {
+    background-color: var(--light-blue);
+    padding: 2.5rem;
+    overflow-y: auto;
+}
+/* --- Estilos para la respuesta de la IA formateada con Markdown --- */
+
+/* Estilos generales para el contenedor de la respuesta */
+.results-section .calculo-placeholder {
+    text-align: left; /* Alinea el texto a la izquierda */
+    line-height: 1.7; /* Aumenta el espaciado entre líneas para mejor legibilidad */
+}
+
+/* Estilos para los títulos generados (ej: ## Título) */
+.results-section .calculo-placeholder h2 {
+    font-size: 1.5em;
+    color: var(--primary-blue);
+    margin-top: 20px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--medium-gray);
+    padding-bottom: 5px;
+}
+
+.results-section .calculo-placeholder h3 {
+    font-size: 1.2em;
+    color: var(--primary-blue);
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+/* Estilos para el texto en negrita (ej: **Texto en negrita**) */
+.results-section .calculo-placeholder strong {
+    color: var(--dark-blue);
+    font-weight: 600; /* Usa el peso de fuente que tienes cargado */
+}
+
+/* Estilos para las listas con viñetas (ej: * Item 1) */
+.results-section .calculo-placeholder ul {
+    list-style-type: disc; /* Círculos rellenos */
+    margin-left: 20px; /* Añade sangría a la lista */
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.results-section .calculo-placeholder li {
+    margin-bottom: 5px; /* Espacio entre los elementos de la lista */
+}
+
+.calculo-placeholder:not(.has-response) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    color: var(--dark-blue);
+    text-align: justify;
+    gap: 1rem;
+    padding: 1rem;
+    min-height: 100%;
+}
+
+.calculo-placeholder:not(.has-response) p {
+    font-size: 1.2rem;
+    max-width: 80%;
+}
+
+.calculo-placeholder.has-response {
+    text-align: left;
+    line-height: 1.7;
+    display: block; 
+    height: auto;
+    min-height: 100%;
+}
+
+.calculo-placeholder.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: var(--dark-blue);
+    text-align: center;
+    min-height: 100%;
+}
+
+.spin-icon {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .calculo-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    .input-section {
+        border-right: none;
+        border-bottom: 1px solid var(--medium-gray);
+        padding: 1.5rem;
+    }
+    
+    .results-section {
+        padding: 1.5rem;
+    }
+    
+    .header {
+        margin-bottom: 1.5rem;
+    }
+    
+    .header h2 {
+        font-size: 1.5rem;
+    }
+}
+
+.boton-flotante {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    padding: 1rem 1.5rem;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    box-shadow: var(--shadow-sm);
+    z-index: 1000;
+    transition: var(--transition);
+}
+
+.boton-flotante:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+

@@ -1,0 +1,97 @@
+:root {
+    /* Variables de color y utilidades para el modo claro */
+    --primary-blue: #2c3e50;
+    --secondary-blue: #3498db;
+    --accent-blue: #2980b9;
+    --light-blue: #ecf0f1;
+    --dark-blue: #1a252f;
+
+    --white: #ffffff;
+    --light-gray: #f8f9fa;
+    --medium-gray: #e9ecef;
+    --dark-gray: #495057;
+
+    --primary-red: #b91c1c;
+    --secondary-red: #fca5a5;
+    --light-red: #fee2e2;
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Fuentes */
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    src: local("Inter Regular"), local("Inter-Regular"),
+        url("https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyf.woff2")
+            format("woff2");
+}
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 600;
+    src: local("Inter SemiBold"), local("Inter-SemiBold"),
+        url("https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuGKY.woff2")
+            format("woff2");
+}
+
+/* Estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+body {
+    background-color: var(--light-blue);
+    color: var(--dark-blue);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode {
+    --light-blue: #272727;
+    --dark-blue: #ececec;
+
+    --primary-blue: #90caf9;
+    --secondary-blue: #bbdefb;
+    --accent-blue: #64b5f6;
+
+    --white: #2e2e2e;
+    --light-gray: #3a3a3a;
+    --medium-gray: #555555;
+    --dark-gray: #cfcfcf;
+
+    --primary-red: #fee2e2;
+    --secondary-red: #fca5a5;
+    --light-red: #5a2323;
+
+    --shadow-sm: 0 2px 8px rgba(255, 255, 255, 0.05);
+    --shadow-md: 0 4px 12px rgba(255, 255, 255, 0.08);
+}
+/* Regla específica para forzar el color de texto en inputs/selects/textareas en modo oscuro */
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background-color: var(--light-gray); /* Usa la variable de fondo oscuro */
+    color: var(--dark-blue);             /* Usa la variable de texto oscuro */
+    border: 1px solid var(--medium-gray);/* Usa la variable de borde oscuro */
+    border-radius: 4px; /* Un pequeño redondeo para la estética */
+}
+
+.dark-mode .card {
+    background-color: #1e1e1e;
+    border-color: #333;
+}
+code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+        monospace;
+}
